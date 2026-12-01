@@ -1,5 +1,5 @@
 
-name: Build Snake IPA V2
+name: Build Snake IPA V4
 
 on:
   workflow_dispatch:
@@ -14,7 +14,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Extract source
-        run: unzip -o Ran_San_Moi_Xcode_v2.zip -d SnakeSource
+        run: unzip -o Ran_San_Moi_Xcode_v4.zip -d SnakeSource
 
       - name: Build IPA
         run: bash SnakeSource/build_ipa.sh
@@ -22,6 +22,6 @@ jobs:
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
-          name: Ran-San-Moi-V2-IPA
+          name: Ran-San-Moi-V4-IPA
           path: SnakeSource/build/Snake-unsigned.ipa
           if-no-files-found: error
